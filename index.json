@@ -20,6 +20,15 @@
       "bidding_end": "2026-11-22T08:00:00Z",
       "thread_url": "https://forums.e-hentai.org/index.php?showtopic=303260",
       "path": "2026/main/002.json"
+    },
+    {
+      "session_no": "003",
+      "generation": 1,
+      "world": "main",
+      "bidding_start": "2026-11-25T08:00:00Z",
+      "bidding_end": "2026-11-29T08:00:00Z",
+      "thread_url": "https://forums.e-hentai.org/index.php?showtopic=303509",
+      "path": "2026/main/003.json"
     }
   ]
 }
