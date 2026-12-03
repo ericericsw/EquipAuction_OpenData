@@ -12,7 +12,7 @@ it is increased only when existing fields change meaning or are removed.
 - _None yet_
 
 ### Changed
-- _None yet_
+- Main-world item IDs of new sessions start with `P` (`P004Sta01`); earlier sessions keep their IDs (`004Sta01`). Isekai item IDs start with `I`.
 
 ---
 
