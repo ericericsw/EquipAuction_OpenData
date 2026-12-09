@@ -50,18 +50,19 @@ Example / 例：`2026/main/001.json`, `2026/isekai/012.json`
 | `sessions[].world` | string | `main` / `isekai` |
 | `sessions[].bidding_start` / `bidding_end` | string | Bidding period, ISO 8601 UTC (`2026-12-04T08:00:00Z`) |
 | `sessions[].thread_url` | string \| null | The session's forum thread |
+| `sessions[].pricing_mode` | string | How the winner's price is set; see [About the price](#about-the-price--關於價格) |
 | `sessions[].path` | string | Path of the session file in this repo |
 
 ## Session file / 期次檔
 
 Top level: `schema_version`, `session_no`, `generation`, `world`, `bidding_start`, `bidding_end`, `thread_url`,
-`second_price_note` (same meaning as in `index.json`) and `items[]`. Items are in catalog order.
+`pricing_mode`, `second_price_note` (same meaning as in `index.json`) and `items[]`. Items are in catalog order.
 
 Items withdrawn before bidding started are not listed. / 開標前就撤回的品項不列出。
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `item_id` | string | Auction item ID, e.g. `001One01` |
+| `item_id` | string | Auction item ID, e.g. `P001One01` |
 | `equip_id` | string | HentaiVerse equipment ID |
 | `equip_url` | string \| null | Equipment page; stays valid while the equipment exists |
 | `equip_name` | string | Full equipment name |
@@ -76,7 +77,8 @@ Items withdrawn before bidding started are not listed. / 開標前就撤回的�
 | `valid_bids` | int | Number of valid bids — the `Bidders:` number in the thread |
 | `outcome` | string | See below |
 | `winner` | string \| null | Winner's display name; `null` when there is no winner |
-| `second_price` | int \| null | **2nd-highest valid bid — not the price the winner paid**; `null` with fewer than 2 valid bids |
+| `second_price` | int \| null | **2nd-highest valid bid**; `null` with fewer than 2 valid bids. Whether the winner paid it depends on `pricing_mode` |
+| `winning_price` | int \| null | Price the winner paid, only in `SECOND_PRICE` / `FIRST_PRICE_DISCLOSED` sessions and only for `SOLD`; otherwise `null` |
 
 ### `outcome`
 
@@ -90,23 +92,31 @@ Items withdrawn before bidding started are not listed. / 開標前就撤回的�
 
 For price statistics you probably want only `SOLD`. / 做價格統計時通常只取 `SOLD`。
 
-### About `second_price` / 關於第二價格
+### About the price / 關於價格
 
-The auction is a **first-price sealed-bid** auction: the highest bid wins and pays its own bid, and the winning
-amount is **never disclosed**. `second_price` is the 2nd-highest valid bid, so the winner paid **at least**
-`second_price` (equal amounts are possible: on a tie the earlier bid wins).
+Bids are sealed in every session: the highest bid wins, and on a tie the earlier bid wins. What the winner pays
+depends on the session's `pricing_mode`:
 
-本拍賣是**第一價格密封拍賣**：出價最高者得標並支付自己的出價，**得標金額不公開**。`second_price` 是第二高的
-有效出價，所以得標者付出的金額**不低於** `second_price`（同價時先出價者得標，可能相等）。
+| `pricing_mode` | Winner pays | `winning_price` |
+| :--- | :--- | :--- |
+| `FIRST_PRICE` | Its own bid, **never disclosed**. The winner paid **at least** `second_price` (equal on a tie) | always `null` |
+| `SECOND_PRICE` | The 2nd-highest valid bid (`second_price`); `start_price` when it was the only valid bid | the price paid |
+| `FIRST_PRICE_DISCLOSED` | Its own bid, disclosed after settlement | the price paid |
 
-Not published / 不公開：any bid times, the winning amount, the 3rd bid and the identity of anyone except the winner.
-所有出價時間、得標金額、第 3 名的金額、得標者以外的任何身分。
+每一期都是密封出價：出價最高者得標，同價時先出價者得標。得標者付多少依該期的 `pricing_mode`：
+`FIRST_PRICE`（第一價格）付自己的出價、**得標金額不公開**，得標者付出的金額**不低於** `second_price`；
+`SECOND_PRICE`（第二價格）付第二高的有效出價，只有一筆有效出價時付起標價；`FIRST_PRICE_DISCLOSED`
+（第一價格、決標後公開）付自己的出價，結算後公開。後兩者的成交價寫在 `winning_price`。
+
+Not published / 不公開：any bid times, the winner's own bid in `FIRST_PRICE` and `SECOND_PRICE` sessions, the 3rd
+bid and the identity of anyone except the winner.
+所有出價時間、第一價格與第二價格期次中得標者自己的出價、第 3 名的金額、得標者以外的任何身分。
 
 ## Example / 範例
 
 ```json
 {
-  "item_id": "001One04",
+  "item_id": "P001One04",
   "equip_id": "123456789",
   "equip_url": "https://hentaiverse.org/equip/123456789/0123456789",
   "equip_name": "Exquisite Rapier of Slaughter",
@@ -121,7 +131,8 @@ Not published / 不公開：any bid times, the winning amount, the 3rd bid and t
   "valid_bids": 2,
   "outcome": "SOLD",
   "winner": "WinnerName",
-  "second_price": 5000
+  "second_price": 5000,
+  "winning_price": null
 }
 ```
 
