@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "times": "UTC",
-  "second_price_note": "second_price is the 2nd-highest valid bid of the item; null when there was no 2nd valid bid. Whether the winner paid it depends on the session's pricing_mode: in FIRST_PRICE sessions it is NOT the price the winner paid and the winning amount is not disclosed; in SECOND_PRICE sessions the winner paid it (start_price when there was only one valid bid). winning_price holds the price paid where it is disclosed.",
+  "second_price_note": "second_price is the 2nd-highest valid bid of the item; null when there was no 2nd valid bid. Whether the winner paid it depends on the session's pricing_mode: in FIRST_PRICE sessions it is NOT the price the winner paid and the winning amount is not disclosed (the winner paid at least second_price, or at least start_price when there was only one valid bid); in SECOND_PRICE sessions the winner paid second_price (start_price when there was only one valid bid); in FIRST_PRICE_DISCLOSED sessions the winner paid their own bid. winning_price holds the price paid in SECOND_PRICE and FIRST_PRICE_DISCLOSED sessions.",
   "sessions": [
     {
       "session_no": "001",
