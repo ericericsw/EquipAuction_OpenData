@@ -9,10 +9,12 @@ HentaiVerse 無人自動裝備拍賣的成交資料，每一期拍賣結清後�
   outcome). Files are not updated afterwards except to correct mistakes.
 - Everything here is already public in the session's forum thread (`thread_url`); this repo only puts it in a
   machine-readable form.
-- All times are **UTC**. All amounts are **Credits**.
+- All times are **UTC**. All amounts are **Credits** (including Isekai sessions, which settle in main-world
+  Persistent Credits).
 
 每一期在**全部品項結清之後上傳一次**，之後只有更正錯誤才會改動。這裡的內容在該期的論壇討論串
-（`thread_url`）都已公開，只是整理成程式讀得懂的格式。時間一律 **UTC**，金額單位為 **Credits**。
+（`thread_url`）都已公開，只是整理成程式讀得懂的格式。時間一律 **UTC**，金額單位為 **Credits**
+（異世界期次亦以主世界 Credits 結算）。
 
 ## Layout / 目錄
 
@@ -62,7 +64,7 @@ Items withdrawn before bidding started are not listed. / 開標前就撤回的�
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `item_id` | string | Auction item ID, e.g. `P001One01` |
+| `item_id` | string | Auction item ID, e.g. `P001One01` (main; older sessions without `P`) / `I001One01` (isekai) |
 | `equip_id` | string | HentaiVerse equipment ID |
 | `equip_url` | string \| null | Equipment page; stays valid while the equipment exists |
 | `equip_name` | string | Full equipment name |
@@ -99,12 +101,13 @@ depends on the session's `pricing_mode`:
 
 | `pricing_mode` | Winner pays | `winning_price` |
 | :--- | :--- | :--- |
-| `FIRST_PRICE` | Its own bid, **never disclosed**. The winner paid **at least** `second_price` (equal on a tie) | always `null` |
+| `FIRST_PRICE` | Its own bid, **never disclosed**. The winner paid **at least** `second_price` (equal on a tie), or **at least** `start_price` when there was only one valid bid (`second_price: null`) | always `null` |
 | `SECOND_PRICE` | The 2nd-highest valid bid (`second_price`); `start_price` when it was the only valid bid | the price paid |
 | `FIRST_PRICE_DISCLOSED` | Its own bid, disclosed after settlement | the price paid |
 
 每一期都是密封出價：出價最高者得標，同價時先出價者得標。得標者付多少依該期的 `pricing_mode`：
-`FIRST_PRICE`（第一價格）付自己的出價、**得標金額不公開**，得標者付出的金額**不低於** `second_price`；
+`FIRST_PRICE`（第一價格）付自己的出價、**得標金額不公開**，得標者付出的金額**不低於** `second_price`
+（只有一筆有效出價時 `second_price` 為 `null`，得標者付出不低於起標價 `start_price`）；
 `SECOND_PRICE`（第二價格）付第二高的有效出價，只有一筆有效出價時付起標價；`FIRST_PRICE_DISCLOSED`
 （第一價格、決標後公開）付自己的出價，結算後公開。後兩者的成交價寫在 `winning_price`。
 
