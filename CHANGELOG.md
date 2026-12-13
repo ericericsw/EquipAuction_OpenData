@@ -13,7 +13,7 @@ it is increased only when existing fields change meaning or are removed.
 - `winning_price` on every item: the price the winner paid, filled only in `SECOND_PRICE` and `FIRST_PRICE_DISCLOSED` sessions for `SOLD` items; `null` otherwise.
 
 ### Changed
-- `second_price_note` now explains `second_price` per `pricing_mode`. The meaning of `second_price` itself is unchanged (the 2nd-highest valid bid).
+- `second_price_note` and `README.md` now explicitly cover all three `pricing_mode` values (`FIRST_PRICE` including single-bid `>= start_price`, `SECOND_PRICE`, and `FIRST_PRICE_DISCLOSED`), note Isekai `item_id` format (`I001One01`), and clarify that Isekai sessions settle in main-world (Persistent) Credits.
 - Main-world item IDs of new sessions start with `P` (`P004Sta01`); earlier sessions keep their IDs (`004Sta01`). Isekai item IDs start with `I`.
 
 ---
