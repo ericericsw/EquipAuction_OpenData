@@ -15,6 +15,7 @@ it is increased only when existing fields change meaning or are removed.
 ### Changed
 - `second_price_note` and `README.md` now explicitly cover all three `pricing_mode` values (`FIRST_PRICE` including single-bid `>= start_price`, `SECOND_PRICE`, and `FIRST_PRICE_DISCLOSED`), note Isekai `item_id` format (`I001One01`), and clarify that Isekai sessions settle in main-world (Persistent) Credits.
 - Main-world item IDs of new sessions start with `P` (`P004Sta01`); earlier sessions keep their IDs (`004Sta01`). Isekai item IDs start with `I`.
+- When a session number is reused within the same year (Isekai season reset restarting at `I001`), the later session is published as `<year>/<world>/<NNN>-<YYYYMMDD>.json` instead of overwriting the earlier one. Always use the `path` given in `index.json`.
 
 ---
 
