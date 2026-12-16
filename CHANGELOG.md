@@ -17,6 +17,9 @@ it is increased only when existing fields change meaning or are removed.
 - Main-world item IDs of new sessions start with `P` (`P004Sta01`); earlier sessions keep their IDs (`004Sta01`). Isekai item IDs start with `I`.
 - When a session number is reused within the same year (Isekai season reset restarting at `I001`), the later session is published as `<year>/<world>/<NNN>-<YYYYMMDD>.json` instead of overwriting the earlier one. Always use the `path` given in `index.json`.
 
+### Fixed
+- `README.md` wrongly said that no identity except the winner's is published. Every item has always included the seller's display name (`seller`); what is not published is the identity of any bidder other than the winner. The data itself is unchanged.
+
 ---
 
 ## [1] - 2026-11-13
