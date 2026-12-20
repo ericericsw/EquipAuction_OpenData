@@ -31,6 +31,12 @@ index.json                 list of all published sessions / 所有已公開的�
 
 Example / 例：`2026/main/001.json`, `2026/isekai/012.json`
 
+If a session number is reused within the same year (the Isekai session list restarts at `I001` after a season reset),
+the later session is published as `<year>/<world>/<NNN>-<YYYYMMDD>.json` (`YYYYMMDD` = its `bidding_start` date, UTC).
+Always take file paths from `index.json` instead of building them yourself.
+同一年內期次編號重複使用時（異世界換季後從 `I001` 重新開始），後來的那一期放在
+`<year>/<world>/<NNN>-<YYYYMMDD>.json`（`YYYYMMDD` 為該期 `bidding_start` 的 UTC 日期）。檔案路徑請一律以 `index.json` 為準，不要自行拼湊。
+
 ## How to crawl / 怎麼抓
 
 1. Read `index.json` and compare its `sessions` with what you already have.
@@ -112,8 +118,8 @@ depends on the session's `pricing_mode`:
 （第一價格、決標後公開）付自己的出價，結算後公開。後兩者的成交價寫在 `winning_price`。
 
 Not published / 不公開：any bid times, the winner's own bid in `FIRST_PRICE` and `SECOND_PRICE` sessions, the 3rd
-bid and the identity of anyone except the winner.
-所有出價時間、第一價格與第二價格期次中得標者自己的出價、第 3 名的金額、得標者以外的任何身分。
+bid and the identity of any bidder other than the winner.
+所有出價時間、第一價格與第二價格期次中得標者自己的出價、第 3 名的金額、出價者中除得標者外的任何身分。
 
 ## Example / 範例
 
