@@ -62,6 +62,16 @@
       "thread_url": "https://forums.e-hentai.org/index.php?showtopic=304045",
       "pricing_mode": "FIRST_PRICE",
       "path": "2026/isekai/001.json"
+    },
+    {
+      "session_no": "006",
+      "generation": 1,
+      "world": "main",
+      "bidding_start": "2026-12-17T08:00:00Z",
+      "bidding_end": "2026-12-20T08:00:00Z",
+      "thread_url": "https://forums.e-hentai.org/index.php?showtopic=304228",
+      "pricing_mode": "FIRST_PRICE",
+      "path": "2026/main/006.json"
     }
   ]
 }
