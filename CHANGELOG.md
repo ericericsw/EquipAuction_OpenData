@@ -18,6 +18,7 @@ it is increased only when existing fields change meaning or are removed.
 - When a session number is reused within the same year (Isekai season reset restarting at `I001`), the later session is published as `<year>/<world>/<NNN>-<YYYYMMDD>.json` instead of overwriting the earlier one. Always use the `path` given in `index.json`.
 
 ### Fixed
+- A published session no longer disappears from `index.json` for a while when its file is being re-uploaded and that upload fails.
 - `README.md` wrongly said that no identity except the winner's is published. Every item has always included the seller's display name (`seller`); what is not published is the identity of any bidder other than the winner. The data itself is unchanged.
 
 ---
