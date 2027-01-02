@@ -41,7 +41,7 @@ Always take file paths from `index.json` instead of building them yourself.
 
 1. Read `index.json` and compare its `sessions` with what you already have.
 2. Fetch each new `path`, e.g.
-   `https://raw.githubusercontent.com/ericericsw/EquipAuction_OpenData/main/2026/main/001.json`
+   `https://raw.githubusercontent.com/hv-auto-shop/EquipAuction_OpenData/main/2026/main/001.json`
 
 先讀 `index.json`，再依每一期的 `path` 抓取尚未取得的檔案。也可以直接 `git clone` / `git pull` 整個 repo。
 
